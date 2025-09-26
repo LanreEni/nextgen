@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAVE THE NEXT GENERATION - Main</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #000000, #8B0000);
+      color: white;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .foundation-header {
+  width: 100%;
+  background: linear-gradient(90deg, #fff 0%, #ffeaea 100%);
+  border-bottom: 3px solid #ff4d4d;
+  text-align: center;
+  padding: 20px 12px;
+  box-shadow: 0 4px 20px rgba(255,77,77,0.15);
+}
+
+.foundation-header .title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #8B0000;
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 6px #ffeaea;
+}
+
+.foundation-header .tagline {
+  font-size: 1.05rem;
+  color: #333;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  background: rgba(0,0,0,0.95);
+  padding: 14px 0;
+  border-bottom: 2px solid #ff4d4d;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(255,255,255,0.08);
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 6px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.4px;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  color: #ff4d4d;
+  background: #fff;
+  box-shadow: 0 0 8px #ff4d4d;
+  text-shadow: 0 0 4px #fff;
+}
+
+/* Responsive navbar */
+@media (max-width: 650px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0;
+  }
+}
+
+    .container {
+      width: 95%;
+      max-width: 1000px;
+      background: rgba(0, 0, 0, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 30px rgba(255, 0, 0, 0.4);
+      border: 2px solid #fff;
+      margin: 40px auto;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 30px;
+    }
+    .tab-btn {
+      background: #1a1a1a;
+      color: #fff;
+      border: 2px solid #fff;
+      border-radius: 8px 8px 0 0;
+      padding: 12px 32px;
+      font-size: 1.08rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+    .tab-btn.active {
+      background: #fff;
+      color: #8B0000;
+      border-bottom: 2px solid #ff4d4d;
+      box-shadow: 0 0 8px #ff4d4d;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    /* Registration Form Styles */
+    .form-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1.5px solid #fff;
+      border-radius: 12px;
+      background: #1a1a1a;
+      box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+      margin-bottom: 12px;
+      padding: 16px 12px;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .form-group:hover {
+      box-shadow: 0 0 25px rgba(255,255,255,0.15), 0 0 15px rgba(255, 77, 77, 0.4);
+      border-color: #ff4d4d;
+    }
+    label {
+      margin-bottom: 6px;
+      font-size: 1rem;
+      color: #ffcccc;
+      font-weight: 500;
+    }
+    input, select {
+      width: 100%;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1.5px solid #fff;
+      outline: none;
+      background: #111;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 2px;
+      box-sizing: border-box;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #ff4d4d;
+      box-shadow: 0 0 8px #fff;
+      background: #181818;
+    }
+    .main-btn {
+      background: linear-gradient(135deg, #8B0000, #000000);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s, box-shadow 0.3s;
+      display: block;
+      margin: 18px auto 0 auto;
+      width: 70%;
+      padding: 14px;
+      font-size: 1.1rem;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      border: 2px solid #fff;
+      box-shadow: 0 0 8px rgba(255,255,255,0.08);
+    }
+    .main-btn:hover,
+    .actions button:hover,
+    .search-box button:hover {
+      background: #130909;
+      color: #ffffff;
+      border-color: #d6cd48;
+      box-shadow: 0 0 16px #110a0a;
+      transform: scale(1.04);
+    }
+    /* Test Form Styles */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .card, .last_card {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid #fff;
+      transition: box-shadow 0.3s, border-color 0.3s;
+    }
+    .card:hover, .last_card:hover {
+      box-shadow: 0 0 25px rgba(255,255,255,0.15), 0 0 15px rgba(255, 77, 77, 0.4);
+      border-color: #ff4d4d;
+    }
+    .card label {
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #ffcccc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .card small {
+      font-size: 0.85rem;
+      color: #aaa;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card input,
+    .card select,
+    .last_card input,
+    .last_card select {
+      width: 100%;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1.5px solid #fff;
+      outline: none;
+      background: #111;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .card input:focus,
+    .card select:focus,
+    .last_card input:focus,
+    .last_card select:focus {
+      border-color: #ff4d4d;
+      box-shadow: 0 0 8px #fff;
+      background: #181818;
+    }
+    .last_card {
+      grid-column: span 2;
+    }
+    .actions {
+      grid-column: span 2;
+      text-align: center;
+      margin-top: 20px;
+    }
+    .actions button {
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      margin: 0 10px;
+      transition: 0.3s, box-shadow 0.3s;
+      background: linear-gradient(135deg, #8B0000, #000);
+      color: white;
+      box-shadow: 0 0 8px rgba(255,255,255,0.08);
+    }
+    #resultBox {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 12px;
+      background: #1a1a1a;
+      display: none;
+      box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+      border: 2px solid #fff;
+    }
+    /* Modal and Message Styles */
+    .modal {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+    }
+    .modal-content {
+      background: #fff;
+      color: #222;
+      padding: 32px 24px;
+      border-radius: 16px;
+      min-width: 300px;
+      max-width: 90vw;
+      box-shadow: 0 0 24px #ff4d4d;
+      text-align: left;
+      position: relative;
+    }
+    .modal-content h3 {
+      color: #8B0000;
+      margin-top: 0;
+    }
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #8B0000;
+      cursor: pointer;
+    }
+    .message {
+      margin: 18px auto 0 auto;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      text-align: center;
+      max-width: 400px;
+      font-size: 1.05rem;
+    }
+    .message.success {
+      background: #eaffea;
+      color: #27ae60;
+      border: 2px solid #27ae60;
+    }
+    .message.error {
+      background: #ffeaea;
+      color: #e74c3c;
+      border: 2px solid #e74c3c;
+    }
+    .main-btn[aria-busy="true"], .actions button[aria-busy="true"] {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .search-box button {
+      padding: 14px;
+      border-radius: 10px;
+      border: 2px solid #fff;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+      background: linear-gradient(135deg, #8B0000, #000);
+      color: white;
+      transition: 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 8px rgba(255,255,255,0.08);
+      margin-top: 12px;
+      margin-left: 8px;
+    }
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .last_card, .actions {
+        grid-column: span 1;
+      }
+    }
+    @media (max-width: 600px) {
+      .foundation-header {
+        padding: 18px 6px 12px 6px;
+        font-size: 1.1rem;
+      }
+      .foundation-header .title {
+        font-size: 1.3rem;
+      }
+      .foundation-header .tagline {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+    <nav class="foundation-header">
+      <div class="title">SAVE THE NEXT GENERATION</div>
+      <div class="tagline">“Our parents didn’t know, but now we know”</div>
+    </nav>
+    <div class="navbar">
+      <a href="#" id="navRegister" class="active">📝 Register</a>
+      <a href="#" id="navTest">🧪 Record Tests</a>
+      <a href="#" id="navSearch">🔎 Search Records</a>
+    </div>
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" id="registerTab" aria-label="Register Patient">Register Patient</button>
+        <button class="tab-btn" id="testTab" aria-label="Record Test">Record Test</button>
+        <button class="tab-btn" id="searchTab" aria-label="Search Records">Search Records</button>
+      </div>
+      <div class="tab-content active" id="registerContent">
+        <h2>Register Patient</h2>
+        <form id="registrationForm">
+          <div class="form-group">
+            <label for="patientId">Patient ID</label>
+            <input type="text" id="patientId" name="patientId" disabled>
+          </div>
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender" required>
+              <option value="">Select...</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone">
+          </div>
+          <button type="submit" class="main-btn" id="registerBtn">Register Patient</button>
+        </form>
+        <div id="registerMsg" class="message" style="display:none;"></div>
+      </div>
+      <div class="tab-content" id="testContent">
+        <h2>Record Test</h2>
+        <form id="testForm" class="grid">
+          <div class="card">
+            <label>🔢 Patient ID *</label>
+            <small>Unique identifier for the patient</small>
+            <input type="text" id="testPatientId" required>
+          </div>
+          <div class="card">
+            <label>📅 Test Date *</label>
+            <small>Date when tests were conducted</small>
+            <input type="date" id="testDate" required>
+          </div>
+          <div class="card">
+            <label>🦠 Malaria Test</label>
+            <small>Select result</small>
+            <select id="malaria" required>
+              <option value="">Select...</option>
+              <option value="Negative">Negative</option>
+              <option value="Positive">Positive</option>
+              <option value="Inconclusive">Inconclusive</option>
+            </select>
+          </div>
+          <div class="card">
+            <label>🧬 Genotype Test</label>
+            <small>Select genotype</small>
+            <select id="genotype" required>
+              <option value="">Select...</option>
+              <option value="AA">AA (Normal)</option>
+              <option value="AS">AS (Carrier)</option>
+              <option value="AC">AC (Carrier)</option>
+              <option value="SS">SS (Sickle Cell)</option>
+              <option value="SC">SC (Sickle Cell)</option>
+              <option value="CC">CC (Rare)</option>
+            </select>
+          </div>
+          <div class="card">
+            <label>🩸 Blood Group</label>
+            <small>Select blood group</small>
+            <select id="bloodGroup" required>
+              <option value="">Select...</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+            </select>
+          </div>
+          <div class="card">
+            <label>📊 PCV (Packed Cell Volume)</label>
+            <small>Normal: Male 41–50%, Female 36–44%</small>
+            <input type="number" id="pcv" step="0.1" min="0" max="100" required>
+          </div>
+          <div class="card last_card">
+            <label>🩸 Hemoglobin (Hgb)</label>
+            <small>Normal: Male 13.8–17.2, Female 12.1–15.1 g/dL</small>
+            <input type="number" id="hgb" step="0.1" min="0" max="25" required>
+          </div>
+          <div class="actions">
+            <button type="submit" id="testBtn">💾 Save Test Results</button>
+            <button type="button" id="previewBtn">👁️ Preview Data</button>
+          </div>
+        </form>
+        <div id="testMsg" class="message" style="display:none;"></div>
+      </div>
+      <div class="tab-content" id="searchContent">
+        <h2>Search Patient Records</h2>
+        <div class="search-box">
+          <input type="text" id="patientIdSearch" placeholder="Enter Patient ID">
+          <button id="searchBtn">Search</button>
+        </div>
+        <div id="resultBoxSearch"></div>
+      </div>
+      <div id="modalPreview" class="modal" style="display:none;">
+        <div class="modal-content">
+          <button class="close-modal" id="closeModal" aria-label="Close Preview">&times;</button>
+          <div id="modalBody"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      // Tab switching logic and navbar sync
+      const registerTab = document.getElementById('registerTab');
+      const testTab = document.getElementById('testTab');
+      const searchTab = document.getElementById('searchTab');
+      const registerContent = document.getElementById('registerContent');
+      const testContent = document.getElementById('testContent');
+      const searchContent = document.getElementById('searchContent');
+      const navRegister = document.getElementById('navRegister');
+      const navTest = document.getElementById('navTest');
+      const navSearch = document.getElementById('navSearch');
+      function activateTab(tab, content, nav) {
+        [registerTab, testTab, searchTab].forEach(t => t.classList.remove('active'));
+        [registerContent, testContent, searchContent].forEach(c => c.classList.remove('active'));
+        [navRegister, navTest, navSearch].forEach(n => n.classList.remove('active'));
+        tab.classList.add('active');
+        content.classList.add('active');
+        nav.classList.add('active');
+      }
+      registerTab.addEventListener('click', function() {
+        activateTab(registerTab, registerContent, navRegister);
+      });
+      testTab.addEventListener('click', function() {
+        activateTab(testTab, testContent, navTest);
+      });
+      searchTab.addEventListener('click', function() {
+        activateTab(searchTab, searchContent, navSearch);
+      });
+      navRegister.addEventListener('click', function(e) {
+        e.preventDefault();
+        registerTab.click();
+      });
+      navTest.addEventListener('click', function(e) {
+        e.preventDefault();
+        testTab.click();
+      });
+      navSearch.addEventListener('click', function(e) {
+        e.preventDefault();
+        searchTab.click();
+      });
+      // Auto-generate random patient ID for registration
+      document.getElementById("patientId").value = "PAT-" + Math.floor(100000 + Math.random() * 900000);
+      // Registration form submission
+      document.getElementById("registrationForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('registerBtn');
+        btn.setAttribute('aria-busy', 'true');
+        const msg = document.getElementById('registerMsg');
+        msg.style.display = 'none';
+        const dob = new Date(document.getElementById("dob").value);
+        const today = new Date();
+        let age = today.getFullYear() - dob.getFullYear();
+        const m = today.getMonth() - dob.getMonth();
+        if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+          age--;
+        }
+        const formData = {
+          patientId: document.getElementById("patientId").value,
+          name: document.getElementById("name").value,
+          dob: dob,
+          age: age,
+          gender: document.getElementById("gender").value,
+          phone: document.getElementById("phone").value
+        };
+        setTimeout(function() {
+          btn.removeAttribute('aria-busy');
+          msg.textContent = "✅ Patient Registered! Age calculated: " + age;
+          msg.className = "message success";
+          msg.style.display = 'block';
+        }, 700);
+        console.log("Submitted Data:", formData);
+      });
+      // Test form submission
+      document.getElementById("testForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('testBtn');
+        btn.setAttribute('aria-busy', 'true');
+        const msg = document.getElementById('testMsg');
+        msg.style.display = 'none';
+        setTimeout(function() {
+          btn.removeAttribute('aria-busy');
+          msg.textContent = "✅ Test Results Saved!";
+          msg.className = "message success";
+          msg.style.display = 'block';
+        }, 700);
+        // You can add your backend logic here
+      });
+      // Search logic
+      document.getElementById('searchBtn').addEventListener('click', function() {
+        const patientId = document.getElementById("patientIdSearch").value.trim();
+        const resultBox = document.getElementById("resultBoxSearch");
+        if (!patientId) {
+          resultBox.innerHTML = '<div class="message error">⚠️ Please enter a Patient ID</div>';
+          return;
+        }
+        // TODO: Replace with your backend endpoint
+        resultBox.innerHTML = '<div class="message">Searching...</div>';
+        setTimeout(function() {
+          // Simulate no records found
+          resultBox.innerHTML = `<p>No records found for Patient ID: <b>${patientId}</b></p>`;
+        }, 900);
+      });
+      // Modal preview for test data
+      document.getElementById('previewBtn').addEventListener('click', function() {
+        const patientId = document.getElementById("testPatientId").value;
+        const testDate = document.getElementById("testDate").value;
+        const genotype = document.getElementById("genotype").value;
+        const malaria = document.getElementById("malaria").value;
+        const bloodGroup = document.getElementById("bloodGroup").value;
+        const pcv = document.getElementById("pcv").value;
+        const hgb = document.getElementById("hgb").value;
+        let preview = `
+          <h3>📋 Entered Data Preview:</h3>
+          <p><b>Patient ID:</b> ${patientId}</p>
+          <p><b>Test Date:</b> ${testDate}</p>
+          <p><b>Malaria Test:</b> ${malaria}</p>
+          <p><b>Genotype:</b> ${genotype}</p>
+          <p><b>Blood Group:</b> ${bloodGroup}</p>
+          <p><b>PCV:</b> ${pcv}%</p>
+          <p><b>Hemoglobin:</b> ${hgb} g/dL</p>
+        `;
+        document.getElementById("modalBody").innerHTML = preview;
+        document.getElementById("modalPreview").style.display = "flex";
+      });
+      document.getElementById('closeModal').addEventListener('click', function() {
+        document.getElementById("modalPreview").style.display = "none";
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          document.getElementById("modalPreview").style.display = "none";
+        }
+      });
+    </script>
+  </body>
+</html>
